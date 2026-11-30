@@ -16,11 +16,16 @@ test('landing page has real content, semantic navigation and truthful preview st
 });
 test('all referenced local static assets exist and SVG brand is accessible', () => {
   const html = file('./index.html');
-  for (const path of ['styles.css','theme.css','reference-palette.css','site.js','assets/mark.svg']) {
+  for (const path of ['styles.css','theme.css','reference-palette.css','site.js']) {
     assert.ok(html.includes('./' + path));
     assert.ok(file('./' + path).length > 30);
   }
   assert.match(file('./assets/mark.svg'), /<title id="title">/);
+  assert.ok(html.includes('./assets/agentiva-workforce-v2.webp'));
+  const logo = readFileSync(new URL('./assets/agentiva-workforce-v2.webp', import.meta.url));
+  assert.equal(logo.toString('ascii',0,4),'RIFF');
+  assert.equal(logo.toString('ascii',8,12),'WEBP');
+  assert.doesNotMatch(html, /assets\/mark\.svg/);
 });
 test('motion respects reduced motion, filters maintain accessibility and no tracking is installed', () => {
   const css = file('./styles.css');

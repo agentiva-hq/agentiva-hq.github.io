@@ -10,7 +10,7 @@ The website includes an Agentiva workforce-network logo, animated team orbit, pr
 
 ## Publish with GitHub Pages
 
-The workflow `.github/workflows/pages.yml` tests the site and deploys a **whitelisted static artifact**: `index.html`, `styles.css`, `site.js`, `assets/mark.svg`, and `.nojekyll`. It does not publish the Git history, CI source, internal docs, or test files.
+The workflow `.github/workflows/pages.yml` tests the site and deploys a **whitelisted static artifact**: `index.html`, `styles.css`, `site.js`, `assets/mark.svg`, `assets/agentiva-workforce-v2.webp`, and `.nojekyll`. It does not publish the Git history, CI source, internal docs, or test files.
 
 GitHub repository Settings → Pages → Build and deployment → Source should be **GitHub Actions**. On pushes to `main`, deployment runs automatically. It can also be triggered from Actions → Publish Agentiva organization website → Run workflow.
 
