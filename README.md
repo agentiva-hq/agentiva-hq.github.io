@@ -35,3 +35,7 @@ Agentiva is in engineering preview. Product details describe architecture and in
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Modern experience layer
+
+`experience.css` is the final presentation layer. It refines the existing brand palette, responsive layout, navigation, role cards and motion without changing the page body. The test-only `content-baseline.json` records the exact pre-redesign body to prevent copy or information architecture drift. It is never included in the Pages artifact. Motion uses CSS and IntersectionObserver; no additional runtime dependencies are required.

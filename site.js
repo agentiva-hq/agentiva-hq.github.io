@@ -13,15 +13,23 @@
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   });
+  window.matchMedia('(min-width: 901px)').addEventListener?.('change', e => { if (e.matches) closeNav(); });
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeNav();
+    if (e.key === 'Escape' && nav?.classList.contains('open')) {
+      closeNav();
+      navToggle?.focus();
+    }
   });
   document.addEventListener('click', e => {
     if (nav?.classList.contains('open') && e.target instanceof Node &&
       !nav.contains(e.target) && !navToggle?.contains(e.target)) closeNav();
   });
   const blocks = document.querySelectorAll('[data-reveal]');
+  document.querySelectorAll('.story-panels, .process-grid, .role-grid').forEach(grid => {
+    [...grid.children].forEach((card, i) => card.style.setProperty('--reveal-delay', `${(i % 3) * 65}ms`));
+  });
+  const visual = document.querySelector('.hero-visual');
   if ('IntersectionObserver' in window && !reduced.matches) {
     const observer = new IntersectionObserver((entries, obs) => {
       for (const entry of entries) {
@@ -31,21 +39,39 @@
       }
     }, { threshold: 0.08, rootMargin: '0px 0px -15px 0px' });
     blocks.forEach(block => observer.observe(block));
+    document.documentElement.classList.add('motion-ready');
+    if (visual) {
+      const visualObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
+      }, { threshold: 0.15 });
+      visualObserver.observe(visual);
+    }
   } else {
     blocks.forEach(block => block.classList.add('visible'));
   }
   reduced.addEventListener?.('change', e => {
-    if (e.matches) blocks.forEach(block => block.classList.add('visible'));
+    if (e.matches) {
+      document.documentElement.classList.remove('motion-ready');
+      blocks.forEach(block => block.classList.add('visible'));
+    }
   });
   const progress = document.querySelector('.progress');
   const stickyHeader = document.querySelector('.nav');
+  const sectionLinks = [...(nav?.querySelectorAll('a[href^="#"]') ?? [])];
+  const sections = sectionLinks.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) })).filter(item => item.section);
   let scheduled = false;
   const updateScroll = () => {
     scheduled = false;
     stickyHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
-    if (!progress) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 100) + '%';
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+    const marker = Math.min(240, window.innerHeight * .34);
+    let active = null;
+    for (const item of sections) if (item.section.getBoundingClientRect().top <= marker) active = item.link;
+    for (const { link } of sections) {
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   };
   const scheduleScroll = () => {
     if (scheduled) return;
@@ -67,6 +93,7 @@
     });
     cards.forEach(card => {
       card.hidden = group !== 'all' && card.dataset.group !== group;
+      if (!card.hidden) card.classList.add('visible');
     });
   }));
   // Keep a real, keyboard-accessible three-way preference:
