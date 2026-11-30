@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">Saarthi geometric star symbol</title>
-  <desc id="desc">Four interlocking paths forming an energetic S-shaped guiding star</desc>
-  <defs>
-    <linearGradient id="l" x1="0" x2="1" y1="0" y2="1">
-      <stop stop-color="#3E51E3"/><stop offset=".55" stop-color="#8294F5"/><stop offset="1" stop-color="#CD82D4"/>
-    </linearGradient>
-  </defs>
-  <rect x="3" y="3" width="122" height="122" rx="37" fill="#F8FCFF" fill-opacity=".52" stroke="#FFFFFF" stroke-opacity=".83"/>
-  <circle cx="64" cy="64" r="46" fill="none" stroke="#7892EE" stroke-opacity=".37" stroke-width="1.5" stroke-dasharray="4 6"/>
-  <path d="M75 24c-21-7-44 6-44 24 0 26 65 9 65 37 0 17-22 28-46 20" fill="none" stroke="url(#l)" stroke-width="14" stroke-linecap="round"/>
-  <path d="M86 25l15 4-9 14" fill="none" stroke="#E94D96" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="80" r="6" fill="#3E51E3"/>
-  <path d="M94 89l7 3 3 7-3 7-7 3-7-3-3-7 3-7z" fill="#CD82D4"/>
+<title id="title">Agentiva workforce network</title><desc id="desc">Human leader and three connected AI employees orbiting a shared platform.</desc>
+<defs><linearGradient id="l" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7043F5"/><stop offset=".48" stop-color="#3865FA"/><stop offset="1" stop-color="#00BFAE"/></linearGradient></defs>
+<rect x="3" y="3" width="122" height="122" rx="37" fill="#F8FCFF" fill-opacity=".52"/>
+<ellipse cx="64" cy="63" rx="46" ry="43" fill="none" stroke="url(#l)" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="M35 88L64 77 93 88 64 100Z" fill="url(#l)" opacity=".35"/><path d="M35 95L64 84 93 95 64 107Z" fill="url(#l)" opacity=".55"/>
+<circle cx="64" cy="51" r="10" fill="url(#l)"/><path d="M46 80v-5a18 18 0 0 1 36 0v5Z" fill="url(#l)"/>
+<g fill="#25345D" stroke="url(#l)" stroke-width="2"><rect x="12" y="48" width="27" height="23" rx="8"/><rect x="89" y="48" width="27" height="23" rx="8"/><rect x="50" y="12" width="28" height="23" rx="8"/></g>
+<g fill="#DCEAFF"><circle cx="21" cy="59" r="2.4"/><circle cx="30" cy="59" r="2.4"/><circle cx="98" cy="59" r="2.4"/><circle cx="107" cy="59" r="2.4"/><circle cx="59" cy="23" r="2.4"/><circle cx="69" cy="23" r="2.4"/></g>
+<path d="M16 83C12 104 52 116 84 96c18-11 29-26 32-49" fill="none" stroke="url(#l)" stroke-width="5" stroke-linecap="round"/><path d="M107 49l10-11 5 14" fill="none" stroke="#00BFAE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

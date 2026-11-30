@@ -58,7 +58,7 @@ function themeHarness({ prefersDark = false, saved = null, storageBroken = false
   const handlers = new Map();
   const events = [];
   const values = new Map();
-  if (saved !== null) values.set('saarthi-color-theme', saved);
+  if (saved !== null) values.set('agentiva-color-theme', saved);
   const media = {
     matches: prefersDark,
     addEventListener: (kind, callback) => handlers.set('media:' + kind, callback),
@@ -91,20 +91,20 @@ test('Auto follows system; switching Light or Dark persists and updates browser 
   assert.equal(t.doc.documentElement.dataset.theme, 'dark');
   assert.equal(t.doc.documentElement.dataset.themePreference, 'auto');
   assert.equal(t.attributes.content, '#10182D');
-  assert.equal(t.win.__saarthiTheme.setChoice('light'), true);
+  assert.equal(t.win.__agentivaTheme.setChoice('light'), true);
   assert.equal(t.doc.documentElement.dataset.theme, 'light');
-  assert.equal(t.values.get('saarthi-color-theme'), 'light');
+  assert.equal(t.values.get('agentiva-color-theme'), 'light');
   t.media.matches = true;
   t.handlers.get('media:change')();
   assert.equal(t.doc.documentElement.dataset.theme, 'light');
-  t.win.__saarthiTheme.setChoice('dark');
+  t.win.__agentivaTheme.setChoice('dark');
   assert.equal(t.doc.documentElement.dataset.theme, 'dark');
-  assert.equal(t.win.__saarthiTheme.setChoice('auto'), true);
-  assert.equal(t.values.has('saarthi-color-theme'), false);
+  assert.equal(t.win.__agentivaTheme.setChoice('auto'), true);
+  assert.equal(t.values.has('agentiva-color-theme'), false);
   t.media.matches = false;
   t.handlers.get('media:change')();
   assert.equal(t.doc.documentElement.dataset.theme, 'light');
-  assert.equal(t.win.__saarthiTheme.setChoice('glow'), false);
+  assert.equal(t.win.__agentivaTheme.setChoice('glow'), false);
   assert.equal(t.doc.documentElement.dataset.theme, 'light');
 });
 test('saved theme is respected; storage refusal safely falls back to system', () => {
@@ -112,7 +112,7 @@ test('saved theme is respected; storage refusal safely falls back to system', ()
   assert.equal(a.doc.documentElement.dataset.theme, 'dark');
   const b = themeHarness({ storageBroken: true, prefersDark: true });
   assert.equal(b.doc.documentElement.dataset.theme, 'dark');
-  assert.equal(b.win.__saarthiTheme.setChoice('light'), true);
+  assert.equal(b.win.__agentivaTheme.setChoice('light'), true);
   assert.equal(b.doc.documentElement.dataset.theme, 'light');
 });
 
@@ -172,9 +172,9 @@ test('image-matched icy blue, pearl glass, royal blue and lilac-pink tokens are 
   assert.match(palette, /:root:not\(\[data-theme\]\)/);
   assert.match(palette, /--surface:rgba\(248,252,255,\.38\)/);
   assert.match(palette, /--surface-strong:rgba\(248,252,255,\.69\)/);
-  assert.match(svg, /<stop stop-color="#3E51E3"/);
-  assert.match(svg, /stop-color="#CD82D4"/);
-  assert.match(svg, /stroke="#E94D96"/);
+  assert.match(svg, /<stop stop-color="#7043F5"/);
+  assert.match(svg, /stop-color="#3865FA"/);
+  assert.match(svg, /stroke="#00BFAE"/);
   assert.match(svg, /fill="#F8FCFF" fill-opacity="\.52"/);
   assert.match(init, /'#10182D' : '#D3E1FC'/);
   assert.doesNotMatch(palette + svg, /#78DDFB|#E6FF9A|#C0FF77|#DFFF7E/i);
@@ -188,3 +188,5 @@ test('four new specialist roles are labelled as governed engineering previews, n
   assert.equal((html.match(/Governed blueprint preview/g) ?? []).length,4);
   assert.doesNotMatch(html,/New role design|available to hire now|production-ready agents/i);
 });
+
+test('Agentiva branding and organization links are consistent', () => { const html=file('./index.html'); assert.match(html, /https:\/\/agentiva-hq\.github\.io\//); assert.match(html, /https:\/\/github\.com\/agentiva-hq/); assert.doesNotMatch(html, /saarthi/i); assert.match(file('./assets/mark.svg'), /Agentiva workforce network/); });

@@ -71,7 +71,7 @@
   }));
   // Keep a real, keyboard-accessible three-way preference:
   // device (auto), explicit light and explicit dark.
-  const theme = window.__saarthiTheme;
+  const theme = window.__agentivaTheme;
   const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
   const syncThemeControls = () => {
     const selected = theme?.getChoice?.() ?? 'auto';
@@ -84,7 +84,7 @@
       if (theme?.setChoice?.(button.dataset.themeChoice)) syncThemeControls();
     });
   }
-  window.addEventListener('saarthi-theme-change', syncThemeControls);
+  window.addEventListener('agentiva-theme-change', syncThemeControls);
   syncThemeControls();
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

@@ -1,4 +1,4 @@
-name: Publish Saarthi organization website
+name: Publish Agentiva organization website
 
 on:
   pull_request:

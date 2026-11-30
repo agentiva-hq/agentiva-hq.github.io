@@ -1,7 +1,7 @@
 /* Run before CSS to avoid a flash of the wrong light/dark theme. */
 (() => {
   'use strict';
-  const key = 'saarthi-color-theme';
+  const key = 'agentiva-color-theme';
   const allowed = new Set(['auto', 'light', 'dark']);
   const media = window.matchMedia?.('(prefers-color-scheme: dark)');
   const read = () => {
@@ -22,7 +22,7 @@
     document.documentElement.dataset.themePreference = choice;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', resolved === 'dark' ? '#10182D' : '#D3E1FC');
-    window.dispatchEvent(new CustomEvent('saarthi-theme-change', {
+    window.dispatchEvent(new CustomEvent('agentiva-theme-change', {
       detail: { preference: choice, resolved },
     }));
   };
@@ -47,7 +47,7 @@
       apply();
     }
   });
-  window.__saarthiTheme = Object.freeze({
+  window.__agentivaTheme = Object.freeze({
     setChoice,
     getChoice: () => choice,
     getResolved: resolve,
