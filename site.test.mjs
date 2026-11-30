@@ -16,7 +16,7 @@ test('landing page has real content, semantic navigation and truthful preview st
 });
 test('all referenced local static assets exist and SVG brand is accessible', () => {
   const html = file('./index.html');
-  for (const path of ['styles.css','theme.css','reference-palette.css','site.js']) {
+  for (const path of ['styles.css','theme.css','reference-palette.css','experience.css','site.js']) {
     assert.ok(html.includes('./' + path));
     assert.ok(file('./' + path).length > 30);
   }
@@ -195,3 +195,22 @@ test('four new specialist roles are labelled as governed engineering previews, n
 });
 
 test('Agentiva branding and organization links are consistent', () => { const html=file('./index.html'); assert.match(html, /https:\/\/agentiva-hq\.github\.io\//); assert.match(html, /https:\/\/github\.com\/agentiva-hq/); assert.doesNotMatch(html, /saarthi/i); assert.match(file('./assets/mark.svg'), /Agentiva workforce network/); });
+
+// Exact baseline body: the redesign must not rewrite content or markup.
+test('modern experience preserves the original body verbatim', () => {
+  const html = file('./index.html');
+  assert.equal(html.slice(html.indexOf('<body>'), html.indexOf('</body>') + 7), JSON.parse(file('./content-baseline.json')));
+});
+test('experience is dependency-free and progressively enhanced', () => {
+  const html=file('./index.html'), css=file('./experience.css'), js=file('./site.js');
+  assert.ok(html.indexOf('reference-palette.css') < html.indexOf('experience.css'));
+  assert.match(css,/prefers-reduced-motion:reduce/);
+  assert.match(css,/\.motion-ready \[data-reveal\]/);
+  assert.match(css,/focus-within/);
+  assert.match(css,/max-width:640px/);
+  assert.match(css,/max-width:900px/);
+  assert.match(js,/aria-current/);
+  assert.match(js,/navToggle\?\.focus\(\)/);
+  assert.match(js,/scaleX/);
+  assert.doesNotMatch(css,/jarvisapp/i);
+});
